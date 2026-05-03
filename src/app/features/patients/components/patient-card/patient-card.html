@@ -1,0 +1,12 @@
+<p>patient-card works!</p>
+<div class="card" (click)="onSelect()">
+  <h3>{{ patient.nom }} {{ patient.prenom }}</h3>
+
+  <p>Âge : {{ age }} ans</p>
+  <p>INS : {{ maskedINS }}</p>
+  <p>Statut : {{ patient.statut }}</p>
+
+  <button (click)="signalUrgence(); $event.stopPropagation()">
+    🚨 Signaler urgence
+  </button>
+</div>

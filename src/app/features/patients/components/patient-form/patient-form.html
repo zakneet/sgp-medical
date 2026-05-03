@@ -1,0 +1,50 @@
+<p>patient-form works!</p>
+<div class="form-card">
+  <h2>Ajouter un patient</h2>
+
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="nom">Nom</label>
+      <input id="nom" type="text" formControlName="nom" />
+      @if (patientForm.get('nom')?.touched && patientForm.get('nom')?.invalid) {
+        <small>Le nom est obligatoire.</small>
+      }
+    </div>
+
+    <div>
+      <label for="prenom">Prénom</label>
+      <input id="prenom" type="text" formControlName="prenom" />
+      @if (patientForm.get('prenom')?.touched && patientForm.get('prenom')?.invalid) {
+        <small>Le prénom est obligatoire.</small>
+      }
+    </div>
+
+    <div>
+      <label for="telephone">Téléphone</label>
+      <input id="telephone" type="text" formControlName="telephone" />
+      @if (patientForm.get('telephone')?.touched && patientForm.get('telephone')?.invalid) {
+        <small>Le téléphone est obligatoire.</small>
+      }
+    </div>
+
+    <div>
+      <label for="ville">Ville</label>
+      <input id="ville" type="text" formControlName="ville" />
+      @if (patientForm.get('ville')?.touched && patientForm.get('ville')?.invalid) {
+        <small>La ville est obligatoire.</small>
+      }
+    </div>
+
+    <div>
+      <label for="statut">Statut</label>
+      <select id="statut" formControlName="statut">
+        <option value="actif">Actif</option>
+        <option value="inactif">Inactif</option>
+        <option value="decede">Décédé</option>
+        <option value="transfere">Transféré</option>
+      </select>
+    </div>
+
+    <button type="submit">Ajouter</button>
+  </form>
+</div>

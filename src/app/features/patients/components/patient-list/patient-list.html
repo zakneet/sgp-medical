@@ -1,0 +1,17 @@
+<p>patient-list works!</p>
+<h2>Liste des patients</h2>
+
+@if (patients.length === 0) {
+  <p>Aucun patient disponible.</p>
+} @else {
+  <div class="list-container">
+    @for (patient of patients; track patient.id) {
+      <app-patient-card
+        [patient]="patient"
+        [showSensitiveData]="false"
+        (patientSelected)="onPatientSelected($event)"
+        (urgenceSignalee)="onUrgence($event)"
+      ></app-patient-card>
+    }
+  </div>
+}
